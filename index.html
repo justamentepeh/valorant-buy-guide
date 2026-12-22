@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://media.valorant-api.com; connect-src 'none'; font-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#25607a">
+<meta name="description" content="O que comprar no pistol round do VALORANT com 800 créditos, por agente, lado e mapa. Projeto de fã, sem vínculo com a Riot Games.">
+<title>VALORANT Pistol Buy Guide</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/i18n.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/kits.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <button id="navHome" class="wordmark" type="button">
+    <svg viewBox="0 0 32 14" aria-hidden="true"><path d="M0 0h18v14H0zM20 0h7v14h-7zM29 0h3v14h-3z" fill="currentColor"/></svg>
+    <span>VALORANT Pistol Buy Guide</span>
+  </button>
+  <div class="lang" id="langToggle" role="group" aria-label="Idioma" data-i18n-label="langLabel">
+    <button type="button" data-lang="pt" class="active" aria-pressed="true">PT</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main>
+  <!-- Tela 1: agentes -->
+  <section id="selection" class="pick">
+    <div class="roster">
+      <h1 data-i18n="pickTitle">Escolha o agente e veja o que comprar com 800 créditos.</h1>
+      <div class="roster-tools">
+        <label class="search">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1.8a5.2 5.2 0 1 0 0 10.4A5.2 5.2 0 0 0 7 1.8zM11 11l3.6 3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <input id="agentSearch" type="search" autocomplete="off" placeholder="Buscar agente" aria-label="Buscar agente" data-i18n-placeholder="searchAgent" data-i18n-label="searchAgent">
+          <kbd>/</kbd>
+        </label>
+        <div class="roles" id="roleFilters" role="group" aria-label="Função" data-i18n-label="roleLabel">
+          <button data-role="Todos" class="active" type="button"><span data-i18n="roleAll">Todos</span></button>
+          <button data-role="Duelista" type="button"><span data-i18n="roleDuelist">Duelista</span></button>
+          <button data-role="Controlador" type="button"><span data-i18n="roleController">Controlador</span></button>
+          <button data-role="Iniciador" type="button"><span data-i18n="roleInitiator">Iniciador</span></button>
+          <button data-role="Sentinela" type="button"><span data-i18n="roleSentinel">Sentinela</span></button>
+        </div>
+      </div>
+      <div id="agentGrid" class="agent-grid"></div>
+      <noscript><p class="empty">Ative o JavaScript para ver os agentes. Turn on JavaScript to see the agents.</p></noscript>
+      <p id="agentCount" class="sr-only" role="status"></p>
+    </div>
+    <aside class="hero">
+      <div class="hero-art">
+        <img class="hero-bg" id="heroBg" alt="" hidden>
+        <img class="hero-portrait" id="heroPortrait" alt="" hidden>
+        <span class="hero-fallback" id="heroFallback" aria-hidden="true"></span>
+      </div>
+      <div class="hero-card">
+        <h2 id="heroName"></h2>
+        <div>
+          <p class="hero-role"><span id="heroRoleIcon"></span><span id="heroRole"></span></p>
+          <p id="heroRated" class="hero-rated" hidden></p>
+        </div>
+        <button id="lockAgent" class="primary" type="button"><span data-i18n="openBuys">Ver compras</span> <kbd>B</kbd></button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Tela 2: compras do agente -->
+  <section id="shop" class="shop" hidden>
+    <div class="advice">
+      <div class="who">
+        <span id="shopAvatar"></span>
+        <h1 id="shopAgentName" tabindex="-1"></h1>
+        <p><span id="shopAgentRole"></span> <button id="btnBack" class="link" type="button"><span data-i18n="changeAgent">Trocar agente</span> <kbd>Esc</kbd></button></p>
+      </div>
+      <div class="where">
+        <div class="sides" id="sideTabs" role="group" aria-label="Lado" data-i18n-label="sideLabel">
+          <button data-side="CT" class="active" type="button" data-i18n="defense">Defesa</button>
+          <button data-side="TR" type="button" data-i18n="attack">Ataque</button>
+        </div>
+        <select id="mapSelect" aria-label="Mapa" data-i18n-label="map"><option value="Todos" data-i18n="allMaps">Todos os mapas</option></select>
+        <select id="siteSelect" aria-label="Site" data-i18n-label="site" hidden></select>
+      </div>
+      <div id="buyList" class="buy-list"></div>
+      <button id="btnGuide" class="solid" type="button"></button>
+    </div>
+
+    <div class="builder">
+      <h2 data-i18n="pistols">Pistols</h2>
+      <div class="pistol-grid" id="pistolGrid"></div>
+      <h2 data-i18n="shields">Escudos</h2>
+      <div class="shields" id="armorGrid"></div>
+      <h2 data-i18n="abilities">Habilidades</h2>
+      <div id="abilityGrid"></div>
+    </div>
+
+    <div class="dock">
+      <strong id="cartBuildName" class="dock-name" aria-live="polite"></strong>
+      <div class="dock-rate">
+        <label for="currentGrade" data-i18n="rating">Nota</label>
+        <select id="currentGrade">
+          <option value="Pendente" data-i18n="gradePendente">Sem nota</option>
+          <option value="Recomendada" data-i18n="gradeRecomendada">Recomendada</option>
+          <option value="Boa" data-i18n="gradeBoa">Boa</option>
+          <option value="Aceitável" data-i18n="gradeAceitavel">Aceitável</option>
+          <option value="Ruim" data-i18n="gradeRuim">Ruim</option>
+        </select>
+        <button id="saveCurrentGrade" class="solid" type="button" data-i18n="saveGrade">Salvar nota</button>
+      </div>
+      <div class="dock-tools">
+        <button id="btnCopyBuild" class="link" type="button" data-i18n="copy">Copiar</button>
+        <button id="btnClearCart" class="link" type="button" data-i18n="clear">Limpar</button>
+      </div>
+      <div class="dock-bar"><span id="cartGun" class="dock-gun"></span><div id="cartSplit" class="split" aria-hidden="true"></div></div>
+      <p class="dock-left" aria-live="polite"><b id="creditsRemaining">800</b> <span data-i18n="creditsLeft">créditos restantes</span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><span id="globalProgress"></span>
+    <button class="link" id="btnExport" type="button" data-i18n="exportRatings">Exportar notas</button>
+    <button class="link" id="btnImport" type="button" data-i18n="importRatings">Importar notas</button>
+    <input hidden id="fileImport" type="file" accept=".json,application/json"></p>
+  <p><button class="link" id="artStatus" type="button"></button>
+    <span data-i18n="fanNotice">Projeto de fã, sem vínculo com a Riot Games.</span></p>
+</footer>
+
+<!-- Gaveta: todas as compras do agente neste lado -->
+<div id="drawerScrim" class="scrim" hidden></div>
+<aside id="guideDrawer" class="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+  <header>
+    <div><h2 id="drawerTitle"></h2><p id="drawerCount" role="status"></p></div>
+    <button type="button" id="btnCloseDrawer" class="close" aria-label="Fechar" data-i18n-label="close">×</button>
+  </header>
+  <div class="drawer-tools">
+    <select id="drawerGradeFilter" aria-label="Filtrar por nota" data-i18n-label="filterRating">
+      <option value="Todas" data-i18n="allGrades">Todas as notas</option>
+      <option value="Recomendada" data-i18n="gradeRecomendada">Recomendada</option>
+      <option value="Boa" data-i18n="gradeBoa">Boa</option>
+      <option value="Aceitável" data-i18n="gradeAceitavel">Aceitável</option>
+      <option value="Ruim" data-i18n="gradeRuim">Ruim</option>
+      <option value="Pendente" data-i18n="gradePendente">Sem nota</option>
+    </select>
+    <button id="btnAddBuild" class="solid" type="button" data-i18n="newBuy">Nova compra</button>
+  </div>
+  <div id="drawerList" class="drawer-list"></div>
+  <footer><span data-i18n="savedLocal">Suas notas ficam salvas neste navegador.</span> <button id="btnReset" class="link" type="button" data-i18n="resetEdits">Apagar minhas edições</button></footer>
+</aside>
+
+<!-- Janela: nova compra -->
+<div id="customModal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header><h2 id="modalTitle" data-i18n="newBuy">Nova compra</h2><button type="button" id="btnModalClose" class="close" aria-label="Fechar" data-i18n-label="close">×</button></header>
+    <form id="customForm">
+      <label for="newBuyTitle" data-i18n="buyItems">Itens da compra</label>
+      <input id="newBuyTitle" maxlength="110" required placeholder="Ghost + Habilidade" data-i18n-placeholder="buyPlaceholder">
+      <label for="newBuyCost" data-i18n="price">Preço</label>
+      <input id="newBuyCost" type="number" required min="0" max="800" step="50">
+      <label for="newBuyRating" data-i18n="rating">Nota</label>
+      <select id="newBuyRating">
+        <option value="" data-i18n="gradePendente">Sem nota</option>
+        <option value="Recomendada" data-i18n="gradeRecomendada">Recomendada</option>
+        <option value="Boa" data-i18n="gradeBoa">Boa</option>
+        <option value="Aceitável" data-i18n="gradeAceitavel">Aceitável</option>
+        <option value="Ruim" data-i18n="gradeRuim">Ruim</option>
+      </select>
+      <div><button type="button" id="btnCancelModal" class="link" data-i18n="cancel">Cancelar</button><button type="submit" class="primary" data-i18n="saveBuy">Salvar compra</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- Janela: de onde vêm as imagens -->
+<div id="imageHelp" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="imageHelpTitle">
+    <header><h2 id="imageHelpTitle" data-i18n="artTitle">Imagens</h2><button id="imageHelpClose" type="button" class="close" aria-label="Fechar" data-i18n-label="close">×</button></header>
+    <p data-i18n="artOrigin">Retratos, armas, escudos e habilidades são os arquivos oficiais do jogo, obtidos na VALORANT-API e guardados na pasta assets.</p>
+    <p id="imageHelpStatus"></p>
+    <p><span data-i18n="artUpdate">Quando sair um agente novo, rode</span> <b>BAIXAR_IMAGENS.bat</b>.</p>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

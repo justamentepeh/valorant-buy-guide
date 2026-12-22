@@ -1,0 +1,36 @@
+# Sistema / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# Configuracao local de ferramentas de IA (pode conter caminhos do computador)
+.claude/
+.codex/
+.cursor/
+.aider*
+CLAUDE.local.md
+
+# Logs, pacotes e temporarios
+*.log
+*.tmp
+*.zip
+tmp/
+
+# Segredos (o projeto nao usa nenhum; isto evita commits acidentais)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Notas pessoais exportadas pelo botao "Exportar notas"
+valorant-buy-guide-backup*.json
+
+# Dependencias (caso um dia exista tooling)
+node_modules/
